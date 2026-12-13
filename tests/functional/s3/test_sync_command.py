@@ -15,7 +15,6 @@ import os
 from awscrt.s3 import S3RequestType
 
 from awscli.compat import BytesIO
-from awscli.customizations.s3.subscribers import CaseConflictCleanupSubscriber
 from awscli.customizations.s3.utils import relative_path
 from awscli.testutils import cd, mock, skip_if_case_sensitive, skip_if_windows
 from tests.functional.s3 import (
@@ -1270,12 +1269,6 @@ class TestSyncCaseConflict(BaseS3TransferCommandTest):
         super().setUp()
         self.lower_key = 'a.txt'
         self.upper_key = 'A.txt'
-        # The "in S3" tests need the first download to still be in flight
-        # when the second key is checked. A mocked download can finish first
-        # and remove its key, so keep submitted keys marked as in flight.
-        patcher = mock.patch.object(CaseConflictCleanupSubscriber, 'on_done')
-        patcher.start()
-        self.addCleanup(patcher.stop)
 
     @skip_if_case_sensitive()
     def test_error_with_existing_file(self):
