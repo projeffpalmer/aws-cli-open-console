@@ -159,7 +159,7 @@ class TestHelp(BaseOpenConsoleTest):
         self.open_browser.assert_called_once_with(SIGNIN_URL)
 
     def test_help_print_only(self):
-        with mock.patch.dict('os.environ', {'AWS_IN_CONSOLE_OPEN': 'no'}):
+        with mock.patch.dict('os.environ', {'AWS_CLI_CONSOLE_OPEN': 'no'}):
             rc = self.run_open_console('s3', 'help')
         self.assertEqual(rc, 0)
         self.assertEqual(self.stdout.getvalue(), S3_DOCS + '\n')
@@ -182,7 +182,7 @@ class TestOpenConsole(BaseOpenConsoleTest):
         self.assertEqual((partition, region), ('aws', 'us-west-2'))
 
     def test_print_only_prints_console_url_and_does_not_sign_in(self):
-        with mock.patch.dict('os.environ', {'AWS_IN_CONSOLE_OPEN': 'false'}):
+        with mock.patch.dict('os.environ', {'AWS_CLI_CONSOLE_OPEN': 'false'}):
             with self.assertLogs(PKG, 'DEBUG') as logs:
                 rc = self.run_open_console('s3', 'ls')
         url = 'https://console.aws.amazon.com/s3/buckets?region=us-west-2'
@@ -287,7 +287,7 @@ class TestConsoleOpener(BaseOpenConsoleTest):
         self.open_browser.assert_called_once_with(SIGNIN_URL)
 
     def test_print_only_prints_console_url_and_does_not_sign_in(self):
-        with mock.patch.dict('os.environ', {'AWS_IN_CONSOLE_OPEN': 'false'}):
+        with mock.patch.dict('os.environ', {'AWS_CLI_CONSOLE_OPEN': 'false'}):
             self.open()
         self.assertEqual(self.stdout.getvalue(), '')
         self.assertEqual(self.stderr.getvalue(), self.URL + '\n')

@@ -212,7 +212,7 @@ class TestConsoleLink(ConsoleCommandTest):
         self.assert_signed_in(url)
 
     def test_print_only_env_var_prints_console_url_without_signing_in(self):
-        self.environ['AWS_IN_CONSOLE_OPEN'] = 'false'
+        self.environ['AWS_CLI_CONSOLE_OPEN'] = 'false'
         stdout, stderr, rc = self.run_cmd('s3 ls --console-link')
         self.assertEqual(rc, 0)
         self.assertFalse(self.open_browser.called)
@@ -222,7 +222,7 @@ class TestConsoleLink(ConsoleCommandTest):
         self.assertFalse(self.http_get.called)
 
     def test_print_only_config_setting(self):
-        self.use_config('[default]\nin_console_open = off\n')
+        self.use_config('[default]\ncli_console_open = off\n')
         stdout, _, _ = self.run_cmd('s3 ls --console-link')
         self.assertFalse(self.open_browser.called)
         self.assertEqual(stdout, S3_BUCKETS_US_EAST_1 + '\n')

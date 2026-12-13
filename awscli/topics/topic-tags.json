@@ -18,22 +18,7 @@
             "AWS CLI Configuration Variables"
         ]
     },
-    "ddb-expressions": {
-        "category": [
-            "ddb"
-        ],
-        "description": [
-            "Details on the expression syntax for the ddb commands"
-        ],
-        "related command": [
-            "ddb select",
-            "ddb put"
-        ],
-        "title": [
-            "AWS DDB Expressions"
-        ]
-    },
-    "in-console": {
+    "console-pages": {
         "category": [
             "General"
         ],
@@ -50,6 +35,21 @@
         ],
         "title": [
             "AWS CLI Console Pages"
+        ]
+    },
+    "ddb-expressions": {
+        "category": [
+            "ddb"
+        ],
+        "description": [
+            "Details on the expression syntax for the ddb commands"
+        ],
+        "related command": [
+            "ddb select",
+            "ddb put"
+        ],
+        "title": [
+            "AWS DDB Expressions"
         ]
     },
     "return-codes": {

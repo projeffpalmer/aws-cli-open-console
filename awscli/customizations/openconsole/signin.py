@@ -31,7 +31,7 @@ from awscli.customizations.openconsole import urls
 
 LOG = logging.getLogger(__name__)
 
-ISSUER = 'open-the-console-to-this'
+ISSUER = 'aws-cli'
 FEDERATION_POLICY = (
     '{"Version":"2012-10-17","Statement":'
     '[{"Effect":"Allow","Action":"*","Resource":"*"}]}'

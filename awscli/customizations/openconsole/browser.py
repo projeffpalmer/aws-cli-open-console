@@ -26,8 +26,8 @@ from awscli.customizations.utils import uni_print
 
 LOG = logging.getLogger(__name__)
 
-CONFIG_KEY = 'in_console_open'
-ENV_VAR = 'AWS_IN_CONSOLE_OPEN'
+CONFIG_KEY = 'cli_console_open'
+ENV_VAR = 'AWS_CLI_CONSOLE_OPEN'
 FALSE_VALUES = frozenset(['false', '0', 'no', 'off'])
 DISPLAY_VARS = ('DISPLAY', 'WAYLAND_DISPLAY')
 NEEDS_DISPLAY_PLATFORMS = ('linux', 'freebsd', 'openbsd', 'netbsd')

@@ -213,7 +213,7 @@ class TestOpenConsole(ConsoleCommandTest):
         self.assertFalse(self.http_get.called)
 
     def test_print_only_puts_the_console_url_on_stderr(self):
-        self.environ['AWS_IN_CONSOLE_OPEN'] = 'false'
+        self.environ['AWS_CLI_CONSOLE_OPEN'] = 'false'
         self.parsed_responses = [CREATE_TABLE_RESPONSE]
         stdout, stderr, _ = self.run_cmd(CREATE_TABLE)
         self.assertFalse(self.open_browser.called)

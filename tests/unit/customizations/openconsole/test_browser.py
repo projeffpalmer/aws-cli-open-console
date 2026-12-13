@@ -56,20 +56,20 @@ class TestPrintOnly(unittest.TestCase):
     def test_env_var_false_values(self):
         for value in ('false', 'FALSE', '0', 'no', 'No', 'off', ' Off '):
             with self.subTest(value=value):
-                self.assert_print_only(True, {'AWS_IN_CONSOLE_OPEN': value})
+                self.assert_print_only(True, {'AWS_CLI_CONSOLE_OPEN': value})
 
     def test_env_var_true_values_do_not_print_only(self):
         for value in ('true', '1', 'yes', 'on', ''):
             with self.subTest(value=value):
-                self.assert_print_only(False, {'AWS_IN_CONSOLE_OPEN': value})
+                self.assert_print_only(False, {'AWS_CLI_CONSOLE_OPEN': value})
 
     def test_config_false_values(self):
         for value in ('false', 'False', '0', 'no', 'off'):
             with self.subTest(value=value):
-                self.assert_print_only(True, {}, in_console_open=value)
+                self.assert_print_only(True, {}, cli_console_open=value)
 
     def test_config_true_does_not_print_only(self):
-        self.assert_print_only(False, {}, in_console_open='true')
+        self.assert_print_only(False, {}, cli_console_open='true')
 
     def test_config_read_error_is_ignored(self):
         session = make_session()
@@ -117,7 +117,7 @@ class TestDeliver(unittest.TestCase):
         self.open_browser.assert_called_once_with(SIGNIN_URL)
 
     def test_print_only_prints_the_console_url_not_the_signin_url(self):
-        session = make_session({'in_console_open': 'false'})
+        session = make_session({'cli_console_open': 'false'})
         rc = browser.deliver(CONSOLE_URL, SIGNIN, session)
         self.assertEqual(rc, 0)
         self.assertEqual(self.stdout.getvalue(), CONSOLE_URL + '\n')
@@ -125,7 +125,7 @@ class TestDeliver(unittest.TestCase):
         self.assertFalse(self.open_browser.called)
 
     def test_print_only_without_signin_prints_console_url(self):
-        session = make_session({'in_console_open': 'off'})
+        session = make_session({'cli_console_open': 'off'})
         browser.deliver(CONSOLE_URL, CONSOLE_URL, session)
         self.assertEqual(self.stdout.getvalue(), CONSOLE_URL + '\n')
         self.assertFalse(self.open_browser.called)
@@ -237,7 +237,7 @@ class TestOpenBesideOutput(unittest.TestCase):
         self.open_browser.assert_called_once_with(SIGNIN_URL)
 
     def test_print_only_prints_the_console_url_on_stderr(self):
-        session = make_session({'in_console_open': 'false'})
+        session = make_session({'cli_console_open': 'false'})
         browser.open_beside_output(CONSOLE_URL, SIGNIN, session)
         self.assertEqual(self.stdout.getvalue(), '')
         self.assertEqual(self.stderr.getvalue(), CONSOLE_URL + '\n')

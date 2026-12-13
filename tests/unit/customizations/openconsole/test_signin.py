@@ -160,7 +160,7 @@ class SigninTestCase(unittest.TestCase):
 
 class TestConstants(unittest.TestCase):
     def test_issuer_and_policy(self):
-        self.assertEqual(signin.ISSUER, 'open-the-console-to-this')
+        self.assertEqual(signin.ISSUER, 'aws-cli')
         self.assertEqual(
             signin.FEDERATION_POLICY,
             '{"Version":"2012-10-17","Statement":[{"Effect":"Allow",'
@@ -447,7 +447,7 @@ class TestFederationLoginUrl(SigninTestCase):
         )
         self.assertEqual(
             parts.query,
-            'Action=login&Issuer=open-the-console-to-this'
+            'Action=login&Issuer=aws-cli'
             f'&Destination={quote_plus(DESTINATION)}'
             f'&SigninToken={quote_plus(SIGNIN_TOKEN)}',
         )
@@ -473,7 +473,7 @@ class TestFederationLoginUrl(SigninTestCase):
             'sts', region_name='eu-central-1'
         )
         sts.get_federation_token.assert_called_once_with(
-            Name='open-the-console-to-this',
+            Name='aws-cli',
             Policy=signin.FEDERATION_POLICY,
             DurationSeconds=3600,
         )

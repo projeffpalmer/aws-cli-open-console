@@ -37,7 +37,7 @@ class ConsoleCommandTest(BaseAWSCommandParamsTest):
         super().setUp()
         # A display, so the browser is opened on Linux too.
         self.environ['DISPLAY'] = ':0'
-        self.environ.pop('AWS_IN_CONSOLE_OPEN', None)
+        self.environ.pop('AWS_CLI_CONSOLE_OPEN', None)
         self._patch_browser()
         http_patcher = mock.patch(
             f'{PKG}.signin._http_get',
